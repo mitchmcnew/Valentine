@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question ❤️</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffebee;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            z-index: 10;
+            padding: 40px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 350px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .photo-frame {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #f44336;
+            margin-bottom: 20px;
+            overflow: hidden;
+            background-color: #eee;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            color: #d32f2f;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column; /* Stack them vertically */
+            gap: 15px;
+            width: 100%;
+            align-items: center;
+            position: relative; /* Context for the absolute No button */
+            height: 120px; /* Give space for both buttons */
+        }
+
+        button {
+            padding: 12px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 200px;
+        }
+
+        #yesBtn {
+            background-color: #f44336;
+            color: white;
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.4);
+            z-index: 2;
+        }
+
+        #noBtn {
+            background-color: #9e9e9e;
+            color: white;
+            position: absolute; 
+            top: 65px; /* Positioned clearly below the Yes button */
+            z-index: 1;
+        }
+
+        .hidden { display: none; }
+
+        #celebration {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <div class="photo-frame">
+            <img src="IMG_8068.jpg" alt="Us">
+        </div>
+        
+        <h1>Will you be my Valentine? 🌹</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn">YES!</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div id="celebration" class="hidden">
+        <h1 style="margin-bottom: 10px;">Bala! ❤️</h1>
+        <p style="font-size: 1.2rem;">Atta Muah Muah! 🥰</p>
+        <div style="font-size: 4rem; margin-top: 20px;">🌹🙃✨</div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainContainer = document.getElementById('mainContainer');
+        const celebration = document.getElementById('celebration');
+
+        // The "No" button runaway logic
+        noBtn.addEventListener('mouseover', () => {
+            // Move it anywhere on the screen once she tries to touch it
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed'; // Switch to fixed so it can move anywhere
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        });
+
+        yesBtn.addEventListener('click', () => {
+            mainContainer.classList.add('hidden');
+            celebration.classList.remove('hidden');
+            document.body.style.backgroundColor = "#ffcdd2";
+        });
+    </script>
+</body>
+</html>
